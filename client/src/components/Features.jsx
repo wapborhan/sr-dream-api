@@ -1,39 +1,39 @@
 const features = [
   {
+    icon: "🧩",
+    title: "5 Modular APIs",
+    description:
+      "Users, SR Jobs, Brandshop, SR Hostel, and Social Links all cleanly organized under /v1.",
+  },
+  {
     icon: "⚡",
-    title: "Lightning Fast",
+    title: "Fast JSON Responses",
     description:
-      "Built for speed with optimized endpoints and low-latency API responses.",
+      "Powered by Express and MongoDB with lean queries and predictable JSON payloads.",
   },
   {
-    icon: "🔒",
-    title: "Secure by Default",
+    icon: "🔓",
+    title: "Zero Auth Friction",
     description:
-      "Modern security practices keep your API requests and data protected.",
+      "Open REST endpoints let you prototype, test, and connect frontend apps immediately.",
   },
   {
-    icon: "📚",
-    title: "Simple Documentation",
+    icon: "🌐",
+    title: "CORS Ready",
     description:
-      "Clear examples and straightforward documentation make integration easy.",
-  },
-  {
-    icon: "🌎",
-    title: "Available Everywhere",
-    description:
-      "Access the API from your website, mobile application, server, or any platform.",
+      "Configured for seamless requests from React, Vite, Next.js, and mobile clients.",
   },
   {
     icon: "🛠️",
-    title: "Developer Friendly",
+    title: "Consistent Structure",
     description:
-      "Designed with developers in mind with predictable endpoints and responses.",
+      "Standard HTTP methods (GET, POST, PUT, PATCH, DELETE) with clear error handling.",
   },
   {
     icon: "🚀",
     title: "Always Free",
     description:
-      "Use our API for free without complicated pricing plans or hidden charges.",
+      "Built for portfolio projects, demos, and full-stack apps without hidden limits.",
   },
 ];
 
@@ -43,15 +43,15 @@ const Features = () => {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-cyan-400">
-            Why FreeAPI?
+            Why SR Dream API?
           </p>
 
           <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-            Everything developers need
+            Everything your frontends need
           </h2>
 
           <p className="mt-5 text-slate-400">
-            Powerful infrastructure without unnecessary complexity.
+            One unified Express + MongoDB backend serving all your applications.
           </p>
         </div>
 

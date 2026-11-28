@@ -1,4 +1,4 @@
-const CTA = () => {
+const Cta = () => {
   return (
     <section className="border-t border-white/5 py-24">
       <div className="mx-auto max-w-4xl px-6 text-center lg:px-8">
@@ -25,4 +25,4 @@ const CTA = () => {
   );
 };
 
-export default CTA;
+export default Cta;

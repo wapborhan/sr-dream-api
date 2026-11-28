@@ -1,7 +1,6 @@
 const mongoose = require("mongoose");
-const { ObjectId } = mongoose.Types;
 const asyncWrapper = require("../../middlewares/async");
-const Jobs = require("../../models/Jobs");
+const Jobs = require("../../models/srjobs/Jobs");
 
 const createJobs = asyncWrapper(async (req, res) => {
   const jobData = req.body;
@@ -42,8 +41,8 @@ const getAllJobs = asyncWrapper(async (req, res) => {
   }
 
   // My jobs
-  if (myJobs === "true") {
-    filter.userEmail = req.user.email;
+  if (myJobs === "true" && req.query.email) {
+    filter.userEmail = req.query.email;
   }
 
   const [jobs, total] = await Promise.all([
@@ -170,10 +169,49 @@ const deleteJob = asyncWrapper(async (req, res) => {
     .json({ success: true, message: "Job deleted successfully.", data: job });
 });
 
+// ============================== // Company Jobs // ============================== //
+const companyJobs = asyncWrapper(async (req, res) => {
+  const { compId } = req.params;
+  const jobs = await Jobs.find({ "companyInf._id": compId }).sort({
+    createdAt: -1,
+  });
+
+  res.status(200).json({
+    success: true,
+    message: "Company jobs retrieved successfully.",
+    total: jobs.length,
+    data: jobs,
+  });
+});
+
+// ============================== // My Jobs // ============================== //
+const myJobs = asyncWrapper(async (req, res) => {
+  const { email } = req.query;
+
+  if (!email) {
+    return res.status(400).json({
+      success: false,
+      message: "Email query parameter is required.",
+      data: null,
+    });
+  }
+
+  const jobs = await Jobs.find({ userEmail: email }).sort({ createdAt: -1 });
+
+  res.status(200).json({
+    success: true,
+    message: "User jobs retrieved successfully.",
+    total: jobs.length,
+    data: jobs,
+  });
+});
+
 module.exports = {
   getAllJobs,
   singleJob,
   createJobs,
   updateSingleJob,
   deleteJob,
+  companyJobs,
+  myJobs,
 };

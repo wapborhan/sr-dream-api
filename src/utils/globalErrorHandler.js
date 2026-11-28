@@ -1,21 +1,21 @@
-// const globalErrorHandler = (err, _req, res, _next) => {
-//   // format error
-//   res.status(err.status || 500).json({
-//     message: err.message,
-//     errors: err.errors,
-//   });
-// };
-
-// module.exports = globalErrorHandler;
-
-const globalErrorHandler = (err, _req, res, _next) => {
+const globalErrorHandler = (err, req, res, _next) => {
+  const statusCode = err.status || 500;
   console.error("Error:", err.message);
 
-  // Render the error.ejs template and pass error data to it
-  res.status(err.status || 500).render("error", {
+  // Return JSON for API routes
+  if (req.originalUrl.startsWith("/v1")) {
+    return res.status(statusCode).json({
+      success: false,
+      message: err.message || "Internal server error",
+      ...(process.env.NODE_ENV === "development" && { stack: err.stack }),
+    });
+  }
+
+  // Render the error.ejs template for browser routes
+  res.status(statusCode).render("error", {
     errorMessage: err.message,
-    statusCode: err.status || 500,
-    stackTrace: process.env.NODE_ENV === "development" ? err.stack : null, // Show stack trace only in development mode
+    statusCode,
+    stackTrace: process.env.NODE_ENV === "development" ? err.stack : null,
   });
 };
 

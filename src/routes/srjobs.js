@@ -9,15 +9,20 @@ const {
   createJobs,
   updateSingleJob,
   deleteJob,
+  companyJobs,
+  myJobs,
 } = require("../controllers/srjobs/jobs");
 
 const {
   createBookmark,
   allBookmark,
   deleteBookmark,
-} = require("../controllers/bookmark");
+} = require("../controllers/srjobs/bookmark");
 
-const { createApplyJob, allJobApllication } = require("../controllers/apply");
+const {
+  createApplyJob,
+  allJobApplications,
+} = require("../controllers/srjobs/apply");
 
 const {
   createCompany,
@@ -25,7 +30,7 @@ const {
   singleCompany,
   updateCompany,
   deleteCompany,
-} = require("../controllers/company");
+} = require("../controllers/srjobs/company");
 
 // =====================================================
 // JOB ROUTES
@@ -40,11 +45,11 @@ router.route("/jobs").get(getAllJobs).post(createJobs);
 // DELETE /v1/jobs/:id
 router.route("/jobs/:id").get(singleJob).put(updateSingleJob).delete(deleteJob);
 
-// GET /v1/jobs/company/:compId
-// router.get("/jobs/company/:compId", companyJobs);
+// GET /v1/srjobs/jobs/company/:compId
+router.get("/jobs/company/:compId", companyJobs);
 
-// GET /v1/my-jobs
-// router.get("/my-jobs", myJobs);
+// GET /v1/srjobs/my-jobs
+router.get("/my-jobs", myJobs);
 
 // =====================================================
 // BOOKMARK ROUTES
@@ -63,7 +68,7 @@ router.delete("/bookmarks/:jobId", deleteBookmark);
 
 // GET    /v1/applications
 // POST   /v1/applications
-router.route("/applications").get(allJobApllication).post(createApplyJob);
+router.route("/applications").get(allJobApplications).post(createApplyJob);
 
 // =====================================================
 // COMPANY ROUTES

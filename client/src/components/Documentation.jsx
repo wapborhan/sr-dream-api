@@ -14,23 +14,26 @@ const Documentation = () => {
               </h2>
 
               <p className="mt-5 max-w-lg leading-7 text-slate-400">
-                Read the documentation, make your first API request, and start
-                building your next project in minutes.
+                Make your first request to{" "}
+                <code className="text-cyan-300">api.wapborhan.com/v1</code> and
+                connect your frontend in minutes.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href="/docs"
+                  href="#endpoints"
                   className="rounded-xl bg-cyan-400 px-6 py-3 text-center font-bold text-slate-950 transition hover:bg-cyan-300"
                 >
-                  Read Documentation
+                  Browse Endpoints
                 </a>
 
                 <a
-                  href="#api"
+                  href="https://github.com/wapborhan/dream-api"
+                  target="_blank"
+                  rel="noreferrer"
                   className="rounded-xl border border-white/10 bg-white/5 px-6 py-3 text-center font-semibold transition hover:bg-white/10"
                 >
-                  View Endpoints
+                  GitHub Repository
                 </a>
               </div>
             </div>
@@ -48,19 +51,27 @@ const Documentation = () => {
                   <span className="text-slate-500">$</span>{" "}
                   <span className="text-cyan-300">curl</span>{" "}
                   <span className="text-green-300">
-                    https://api.example.com/v1/users
+                    https://api.wapborhan.com/v1/srjobs/jobs
                   </span>
                   {"\n\n"}
                   <span className="text-slate-500">{"{"}</span>
                   {"\n"}
                   {"  "}
-                  <span className="text-purple-300">"success"</span>
+                  <span className="text-purple-300">&quot;success&quot;</span>
                   <span className="text-white">:</span>{" "}
                   <span className="text-yellow-300">true</span>
                   <span className="text-white">,</span>
                   {"\n"}
                   {"  "}
-                  <span className="text-purple-300">"data"</span>
+                  <span className="text-purple-300">&quot;message&quot;</span>
+                  <span className="text-white">:</span>{" "}
+                  <span className="text-green-300">
+                    &quot;Jobs retrieved successfully.&quot;
+                  </span>
+                  <span className="text-white">,</span>
+                  {"\n"}
+                  {"  "}
+                  <span className="text-purple-300">&quot;data&quot;</span>
                   <span className="text-white">:</span>{" "}
                   <span className="text-slate-300">[...]</span>
                   {"\n"}

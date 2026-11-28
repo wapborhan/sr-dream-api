@@ -1,11 +1,15 @@
 const userRouter = require("./user");
-const authRouter = require("./auth");
 const JobsRouter = require("./srjobs");
+const brandshopRouter = require("./brandshop");
+const srhostelRouter = require("./srhostel");
+const sociallinksRouter = require("./sociallinks");
 
 const routers = [
   ["/users", userRouter],
-  ["/auth", authRouter],
   ["/srjobs", JobsRouter],
+  ["/brandshop", brandshopRouter],
+  ["/srhostel", srhostelRouter],
+  ["/sociallinks", sociallinksRouter],
 ];
 
 const applyRouter = (app) => {

@@ -28,7 +28,7 @@ const faqs = [
   },
 ];
 
-const FAQ = () => {
+const Faq = () => {
   const [openFaq, setOpenFaq] = useState(null);
   return (
     <section id="faq" className="border-t border-white/5 py-24">
@@ -77,4 +77,4 @@ const FAQ = () => {
   );
 };
 
-export default FAQ;
+export default Faq;

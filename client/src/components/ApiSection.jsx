@@ -1,9 +1,18 @@
 import { useState } from "react";
 
+const sampleEndpoints = [
+  { label: "Users", path: "/v1/users" },
+  { label: "SR Jobs", path: "/v1/srjobs/jobs" },
+  { label: "Brandshop", path: "/v1/brandshop/products" },
+  { label: "SR Hostel", path: "/v1/srhostel/menu" },
+  { label: "Social Links", path: "/v1/sociallinks/ranks" },
+];
+
 const ApiSection = () => {
   const [copied, setCopied] = useState(false);
+  const [selected, setSelected] = useState(sampleEndpoints[0]);
 
-  const apiUrl = "https://api.example.com/v1/users";
+  const apiUrl = `https://api.wapborhan.com${selected.path}`;
 
   const copyApiUrl = async () => {
     try {
@@ -17,6 +26,7 @@ const ApiSection = () => {
       console.error("Copy failed:", error);
     }
   };
+
   return (
     <section id="api" className="border-t border-white/5 py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -28,25 +38,31 @@ const ApiSection = () => {
             </p>
 
             <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-              One API.
+              Five APIs.
               <br />
-              Endless possibilities.
+              One unified backend.
             </h2>
 
             <p className="mt-6 max-w-xl leading-7 text-slate-400">
-              Connect your application to a simple REST API. Fetch data, create
-              resources, update information, and build powerful applications
-              with familiar HTTP methods.
+              Connect your frontend apps to clean, modular{" "}
+              <code className="text-cyan-300">api.wapborhan.com/v1</code>{" "}
+              endpoints covering Users, SR Jobs, Brandshop, SR Hostel, and
+              Social Links with standard HTTP methods.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              {["GET", "POST", "PUT", "PATCH", "DELETE"].map((method) => (
-                <span
-                  key={method}
-                  className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 font-mono text-xs text-slate-300"
+            <div className="mt-8 flex flex-wrap gap-2">
+              {sampleEndpoints.map((item) => (
+                <button
+                  key={item.path}
+                  onClick={() => setSelected(item)}
+                  className={`rounded-lg px-4 py-2 font-mono text-xs transition ${
+                    selected.path === item.path
+                      ? "bg-cyan-400 font-bold text-slate-950"
+                      : "border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10"
+                  }`}
                 >
-                  {method}
-                </span>
+                  {item.label}
+                </button>
               ))}
             </div>
           </div>
@@ -54,7 +70,7 @@ const ApiSection = () => {
           {/* Right */}
           <div className="rounded-2xl border border-white/10 bg-slate-900 p-6">
             <div className="mb-5 flex items-center justify-between">
-              <span className="font-semibold">API Endpoint</span>
+              <span className="font-semibold">{selected.label} Endpoint</span>
 
               <button
                 onClick={copyApiUrl}
@@ -84,13 +100,8 @@ const ApiSection = () => {
               <pre className="overflow-x-auto rounded-xl border border-white/10 bg-slate-950 p-5 text-xs leading-6 text-slate-300">
                 {`{
   "success": true,
-  "data": [
-    {
-      "id": 1,
-      "name": "John Doe",
-      "email": "john@example.com"
-    }
-  ]
+  "message": "${selected.label} retrieved successfully.",
+  "data": [...]
 }`}
               </pre>
             </div>
