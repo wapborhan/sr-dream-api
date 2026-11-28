@@ -1,3 +1,5 @@
+const { originGuard } = require("../middlewares/originGuard");
+const verifyApiKey = require("../middlewares/apiKey");
 const userRouter = require("./user");
 const JobsRouter = require("./srjobs");
 const brandshopRouter = require("./brandshop");
@@ -14,7 +16,7 @@ const routers = [
 
 const applyRouter = (app) => {
   routers.forEach(([path, router]) => {
-    app.use(`/v1${path}`, router);
+    app.use(`/v1${path}`, originGuard, verifyApiKey, router);
   });
 };
 

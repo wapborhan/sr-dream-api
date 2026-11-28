@@ -4,7 +4,7 @@ A Node.js, Express, and MongoDB REST API powering Users, SR Jobs, Brandshop, SR 
 
 ## Tech Stack
 
-- **Backend:** Node.js, Express, MongoDB (Mongoose), `cors`, `dotenv`, `ejs`
+- **Backend:** Node.js, Express, MongoDB (Mongoose), `helmet`, `cors`, `dotenv`, `ejs`
 - **Frontend (`client/`):** React 18, Vite, Tailwind CSS v4, React Router DOM
 - **Deployment:** Vercel (`vercel.json`) for the API and GitHub Pages (`.github/workflows/deploy-pages.yml`) for the static client build
 
@@ -48,9 +48,14 @@ DATABASE_PROD=mongodb+srv://<username>:<password>@cluster.mongodb.net/?retryWrit
 DATABASE_PROD_USERNAME=your_db_username
 DATABASE_PROD_PASSWORD=your_db_password
 
-# CORS allowed origins
-LOCAL_CLIENT=http://localhost:5173
-CLIENT=https://your-production-client-domain.com
+# Allowed websites (up to 4 origins for /v1 API access)
+CLIENT_1=https://api.wapborhan.com
+CLIENT_2=https://code.wapborhan.com
+CLIENT_3=https://your-third-site.com
+CLIENT_4=http://localhost:3000
+
+# API Key (send via x-api-key header or ?apiKey= query)
+API_KEY=your_secret_api_key
 ```
 
 > **Note:** When `NODE_ENV=development`, `DATABASE_LOCAL` is used. Otherwise, `DATABASE_PROD` is used with `<username>` and `<password>` replaced by `DATABASE_PROD_USERNAME` and `DATABASE_PROD_PASSWORD`.
