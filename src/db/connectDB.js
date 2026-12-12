@@ -1,3 +1,7 @@
+const dns = require("node:dns");
+
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
+
 const mongoose = require("mongoose");
 require("dotenv").config();
 
@@ -7,18 +11,17 @@ const getConnectionString = () => {
   }
 
   let connectionUrl = process.env.DATABASE_PROD || "";
+
   connectionUrl = connectionUrl.replace(
-    "<username>",
-    process.env.DATABASE_PROD_USERNAME ||
-      process.env.DATABASE_LOCAL_USERNAME ||
-      "",
+    "<db_username>",
+    encodeURIComponent(process.env.DATABASE_PROD_USERNAME || ""),
   );
+
   connectionUrl = connectionUrl.replace(
-    "<password>",
-    process.env.DATABASE_PROD_PASSWORD ||
-      process.env.DATABASE_LOCAL_PASSWORD ||
-      "",
+    "<db_password>",
+    encodeURIComponent(process.env.DATABASE_PROD_PASSWORD || ""),
   );
+
   return connectionUrl;
 };
 
@@ -30,15 +33,18 @@ const connectDB = async () => {
   }
 
   if (!connectionPromise) {
-    const mongoURI = getConnectionString();
     connectionPromise = mongoose
-      .connect(mongoURI, { dbName: process.env.DB_NAME })
-      .then((conn) => {
-        console.log("Connected to Database.");
-        return conn;
+      .connect(getConnectionString(), {
+        dbName: process.env.DB_NAME,
+        serverSelectionTimeoutMS: 10000,
+      })
+      .then(() => {
+        console.log("MongoDB Connected Successfully!");
+        return mongoose.connection;
       })
       .catch((error) => {
         connectionPromise = null;
+        console.error("MongoDB Connection Failed:", error.message);
         throw error;
       });
   }

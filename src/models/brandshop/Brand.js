@@ -4,6 +4,7 @@ const BrandSchema = new Schema(
   {
     name: { type: String },
     image: { type: String },
+    address: { type: String },
   },
   {
     strict: false,
